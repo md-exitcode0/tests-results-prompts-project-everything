@@ -5,6 +5,7 @@ Open-source experiments, visual outputs, assets, and projects made with Phoenix.
 ## Contents
 
 - [`20-tall-logos/`](./20-tall-logos/) — All 20 original geometric logos from [the X post](https://x.com/exitcode0dev/status/2129440169879347605): the 20 full tall-format images (`820×4096`), standalone transparent PNGs (`1024×1024`, white and black), and crisp vector SVGs.
+- [`10-type-cards/`](./10-type-cards/) — Ten typefaces, each set on its own backdrop: the `2000×1500` cards, the clean backgrounds, and where to get every font.
 
 ### Claude Sonnet 5.6 visual tests
 
