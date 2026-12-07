@@ -1,0 +1,25 @@
+#include "common.glsl"
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba16f, binding = 0) uniform readonly image3D uIn;
+layout(rgba16f, binding = 1) uniform writeonly image3D uOut;
+uniform vec2 uRange;
+void main() {
+  ivec3 size = imageSize(uIn);
+  ivec2 xy = ivec2(gl_GlobalInvocationID.xy);
+  vec2 ndc = (vec2(xy) + 0.5) / vec2(size.xy) * 2.0 - 1.0;
+  float stretch = length(camFwd.xyz + camRight.xyz * ndc.x * camRight.w + camUp.xyz * ndc.y * camUp.w);
+  vec3 S = vec3(0.0);
+  float T = 1.0;
+  float prev = 0.0;
+  for (int z = 0; z < size.z; z++) {
+    float d = uRange.x * pow(uRange.y / uRange.x, float(z + 1) / float(size.z));
+    float ds = (d - prev) * stretch;
+    prev = d;
+    vec4 s = imageLoad(uIn, ivec3(xy, z));
+    float e = max(s.a, 1e-6);
+    float tr = exp(-e * ds);
+    S += T * s.rgb * (1.0 - tr) / e;
+    T *= tr;
+    imageStore(uOut, ivec3(xy, z), vec4(S, T));
+  }
+}

@@ -1,0 +1,27 @@
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rg32f, binding = 0) uniform readonly image2D uIn;
+layout(rg32f, binding = 1) uniform writeonly image2D uOut;
+layout(std430, binding = 7) readonly buffer Imp { vec4 imp[]; };   // cell x, cell y, radius cells, strength
+uniform int uCount;
+uniform float uK;
+void main() {
+  ivec2 c = ivec2(gl_GlobalInvocationID.xy);
+  ivec2 n = imageSize(uIn);
+  vec2 s = imageLoad(uIn, c).rg;
+  float l = imageLoad(uIn, clamp(c + ivec2(-1, 0), ivec2(0), n - 1)).r;
+  float r = imageLoad(uIn, clamp(c + ivec2(1, 0), ivec2(0), n - 1)).r;
+  float u = imageLoad(uIn, clamp(c + ivec2(0, 1), ivec2(0), n - 1)).r;
+  float d = imageLoad(uIn, clamp(c + ivec2(0, -1), ivec2(0), n - 1)).r;
+  float next = 2.0 * s.r - s.g + uK * (l + r + u + d - 4.0 * s.r);
+  float edge = min(min(c.x, c.y), min(n.x - 1 - c.x, n.y - 1 - c.y));
+  next *= mix(0.9, 0.9935, clamp(edge / 30.0, 0.0, 1.0));
+  float cur = s.r;
+  for (int i = 0; i < uCount; i++) {
+    float dist = length(vec2(c) - imp[i].xy);
+    if (dist < imp[i].z) {
+      float w = 0.5 + 0.5 * cos(3.14159 * dist / imp[i].z);
+      next -= imp[i].w * w;
+    }
+  }
+  imageStore(uOut, c, vec4(clamp(next, -3.0, 3.0), cur, 0, 0));
+}

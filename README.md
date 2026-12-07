@@ -17,6 +17,10 @@ Five one-prompt tests. Each folder has the finished video, the first prompt, and
 - [`sky-turtles/`](./sky-turtles/) — Sky turtles: a voxel town on a giant turtle
 - [`powers-of-ten/`](./powers-of-ten/) — Powers of ten: one continuous shot from a silicon atom to Earth orbit
 
+### Claude Sonnet 5.6 short film
+
+- [`phoenix-vs-hydra/`](./phoenix-vs-hydra/) — Phoenix vs Hydra: a 90 second film from one prompt, drawn and scored entirely by a C++ renderer the model wrote itself. Video, first prompt and full source.
+
 ## License
 
 Original marks and assets are released under the [MIT License](./LICENSE). See folder-level `CREDITS.md` files for any free-license third-party photography credits.

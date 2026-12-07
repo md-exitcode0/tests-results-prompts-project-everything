@@ -1,0 +1,93 @@
+#include "common.glsl"
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 4) in;
+layout(rgba16f, binding = 0) uniform writeonly image3D uOut;
+layout(binding = 4) uniform sampler2DShadow tShadow;
+layout(binding = 5) uniform samplerCubeShadow tCube;
+uniform vec2 uRange;   // near, far
+
+void main() {
+  ivec3 size = imageSize(uOut);
+  vec3 q = (vec3(gl_GlobalInvocationID) + 0.5) / vec3(size);
+  float jit = hash13(vec3(gl_GlobalInvocationID) + fract(TIME * 7.13) * 31.0) - 0.5;
+  float vd = uRange.x * pow(uRange.y / uRange.x, clamp(q.z + jit / float(size.z) * 0.7, 0.0, 1.0));
+  vec2 ndc = q.xy * 2.0 - 1.0;
+  vec3 ray = camFwd.xyz + camRight.xyz * ndc.x * camRight.w + camUp.xyz * ndc.y * camUp.w;
+  vec3 W = camPos.xyz + ray * vd;
+  vec3 V = normalize(ray);
+
+  float wl = ambGround.w;
+  float h = W.y - fogParams.w;
+  float dens = 0.0;
+  float extraLight = 0.0;
+  if (skyHorizon.w < 0.5 && h > -2.0 && h < 140.0) {
+    vec3 wind = vec3(TIME * 1.3, 0.0, TIME * 0.55);
+    vec3 sp = W;
+    float push = 0.0;
+    for (int i = 0; i < int(counts.y); i++) {
+      vec4 g = gustData[i * 2];
+      vec3 d = W - g.xyz;
+      float f = exp(-dot(d, d) / (g.w * g.w));
+      float amt = gustData[i * 2 + 1].x;
+      sp -= normalize(d + vec3(0.001)) * f * amt * g.w * 0.8;
+      push += f * amt;
+      // rim of piled-up fog around the gust
+      float rim = exp(-pow((length(d) - g.w) / (g.w * 0.22), 2.0));
+      extraLight += rim * amt;
+    }
+    float n = fbm3((sp - wind) * 0.032);
+    float patchy = smoothstep(0.32, 0.68, n) * 2.1 + 0.12;
+    float base = fogParams.x * exp(-max(h, 0.0) * fogParams.y);
+    float mist = fogParams.x * 7.0 * exp(-max(h, 0.0) * 0.42) * smoothstep(0.47, 0.68, fbm3((sp + wind * 1.9) * 0.070 + 21.0));
+    // long slow banks that roll between the ruins
+    float bank = smoothstep(0.52, 0.72, fbm3((sp - wind * 3.2) * vec3(0.011, 0.040, 0.019) + 57.0));
+    mist += fogParams.x * 2.6 * bank * exp(-max(h - 6.0, 0.0) * 0.16) * smoothstep(18.0, 70.0, vd);
+    dens = base * patchy + mist;
+    dens *= clamp(1.0 - push, 0.0, 1.0);
+    dens *= 1.0 + extraLight * 1.6;
+  }
+  // steam over boiling water
+  if (miscA.y > 0.0 && skyHorizon.w < 0.5) {
+    vec3 d = W - vec3(boilPos.x, wl, boilPos.z);
+    float f = exp(-(d.x * d.x + d.z * d.z) / 220.0 - max(d.y, 0.0) / 9.0);
+    dens += miscA.y * f * smoothstep(0.38, 0.72, fbm3(W * 0.22 - vec3(0, TIME * 2.6, 0))) * 0.22;
+  }
+
+  vec3 S = vec3(0.0);
+  float ext = dens;
+  if (dens > 1e-6) {
+    float g = fogParams.z;
+    vec3 L = fogColor.rgb * 0.95;
+    vec4 sc = uShadowMat * vec4(W, 1.0);
+    vec3 sq = sc.xyz / sc.w * 0.5 + 0.5;
+    float sh = (sq.x < 0.0 || sq.x > 1.0 || sq.y < 0.0 || sq.y > 1.0 || sq.z > 1.0) ? 1.0 : texture(tShadow, vec3(sq.xy, sq.z - 0.001));
+    L += moonColor.rgb * hg(dot(V, normalize(moonDir.xyz)), g) * sh * 1.35;
+    if (counts.w > 0.5) {
+      vec3 Lp = phoenixPos.xyz - W;
+      float d = length(Lp);
+      Lp /= d;
+      float att = pointAtten(d, phoenixPos.w * 1.15, phoenixCol.w);
+      if (att > 1e-5) {
+        float psh = texture(tCube, vec4(W - phoenixPos.xyz, d / phoenixPos.w - 0.004));
+        L += phoenixCol.rgb * att * mix(psh, 1.0, 0.04) * (0.008 + hg(dot(V, Lp), 0.35) * 0.13);
+      }
+    }
+    for (int i = 0; i < int(counts.x); i++) {
+      vec3 Lp = lights[i].posR.xyz - W;
+      float d2 = dot(Lp, Lp), r = lights[i].posR.w * 1.1;
+      if (d2 >= r * r) continue;
+      L += lights[i].col.rgb * pointAtten(sqrt(d2), r, max(lights[i].col.w, 1.2)) * 0.10;
+    }
+    if (moon2Color.w > 0.0) L += vec3(0.07, 0.09, 0.22) * moon2Color.w;
+    S = L * dens;
+  }
+  // the supernova turns fog into light
+  if (miscA.x > 0.0) {
+    float d = length(W - novaInfo.xyz);
+    float inside = 1.0 - smoothstep(novaInfo.w * 0.75, novaInfo.w * 1.1, d);
+    float shell = exp(-pow((d - novaInfo.w) / (novaInfo.w * 0.12 + 3.0), 2.0));
+    float wisp = 0.35 + 1.4 * fbm3(W * 0.03 - normalize(W - novaInfo.xyz) * TIME * 3.0);
+    S += vec3(1.0, 0.86, 0.62) * (inside * 0.012 + shell * 0.07) * wisp * miscA.x;
+    ext += (inside * 0.002 + shell * 0.012) * wisp;
+  }
+  imageStore(uOut, ivec3(gl_GlobalInvocationID), vec4(S, ext));
+}

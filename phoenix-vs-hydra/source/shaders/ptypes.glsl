@@ -1,0 +1,16 @@
+#define P_GLOW 0
+#define P_EMBER 1
+#define P_SMOKE 2
+#define P_FIRE 3
+#define P_DROP 4
+#define P_FOAM 5
+#define P_BUBBLE 6
+#define P_ASH 7
+#define P_SPARK 8
+#define P_FIREFLY 9
+#define P_STEAM 10
+#define P_VENOM 11
+#define P_BOLT 12
+#define P_SLIME 13
+#define P_MOTE 14
+#define P_RING 15
