@@ -6,6 +6,16 @@ Open-source experiments, visual outputs, assets, and projects made with Phoenix.
 
 - [`20-tall-logos/`](./20-tall-logos/) — All 20 original geometric logos from [the X post](https://x.com/exitcode0dev/status/2129440169879347605): the 20 full tall-format images (`820×4096`), standalone transparent PNGs (`1024×1024`, white and black), and crisp vector SVGs.
 
+### Claude Sonnet 5.6 visual tests
+
+Five one-prompt tests. Each folder has the finished video, the first prompt, and the code the model wrote.
+
+- [`black-hole/`](./black-hole/) — Black hole
+- [`odyssey-battle/`](./odyssey-battle/) — Battle of the Odyssey
+- [`bicycle-riding-a-pelican/`](./bicycle-riding-a-pelican/) — A bicycle riding a pelican
+- [`sky-turtles/`](./sky-turtles/) — Sky turtles: a voxel town on a giant turtle
+- [`powers-of-ten/`](./powers-of-ten/) — Powers of ten: one continuous shot from a silicon atom to Earth orbit
+
 ## License
 
 Original marks and assets are released under the [MIT License](./LICENSE). See folder-level `CREDITS.md` files for any free-license third-party photography credits.
