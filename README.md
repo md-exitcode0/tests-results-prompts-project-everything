@@ -20,6 +20,7 @@ Five one-prompt tests. Each folder has the finished video, the first prompt, and
 ### Claude Sonnet 5.6 short film
 
 - [`phoenix-vs-hydra/`](./phoenix-vs-hydra/) — Phoenix vs Hydra: a 90 second film from one prompt, drawn and scored entirely by a C++ renderer the model wrote itself. Video, first prompt and full source.
+- [`150-followers-film/`](./150-followers-film/) — 150 followers: a 40 second thank-you film where every follower is a light on a mountain, written by Claude Sonnet 5.5 as a C++ renderer. Video, first prompt, follow-up notes and source.
 
 ## License
 

@@ -1,0 +1,266 @@
+[
+ {
+  "rank": 1,
+  "handle": "squidllee",
+  "name": "squidlee",
+  "pfp": "from-tibo/00_squidllee.jpg",
+  "old_rank": 29,
+  "inner_circle": true
+ },
+ {
+  "rank": 2,
+  "handle": "RezAIT00",
+  "name": "Rez",
+  "pfp": "vip-pfps/26_RezAIT00.jpg",
+  "old_rank": 26,
+  "inner_circle": true
+ },
+ {
+  "rank": 3,
+  "handle": "Screeendev",
+  "name": "Screen",
+  "pfp": "vip-pfps/28_Screeendev.jpg",
+  "old_rank": 28,
+  "inner_circle": true
+ },
+ {
+  "rank": 4,
+  "handle": "notjazii",
+  "name": "J A Z I I",
+  "pfp": "vip-pfps/16_notjazii.jpg",
+  "old_rank": 16,
+  "inner_circle": true
+ },
+ {
+  "rank": 5,
+  "handle": "blueemi99",
+  "name": "bluedev",
+  "pfp": "vip-pfps/08_blueemi99.jpg",
+  "old_rank": 8,
+  "inner_circle": true
+ },
+ {
+  "rank": 6,
+  "handle": "AdamHoltererer",
+  "name": "Adam Holter",
+  "pfp": "vip-pfps/18_AdamHoltererer.jpg",
+  "old_rank": 18,
+  "inner_circle": true
+ },
+ {
+  "rank": 7,
+  "handle": "itsluneri",
+  "name": "Luneri",
+  "pfp": "vip-pfps/07_itsluneri.jpg",
+  "old_rank": 7,
+  "inner_circle": true
+ },
+ {
+  "rank": 8,
+  "handle": "EthanBuckle10",
+  "name": "Ethan",
+  "pfp": "vip-pfps/09_EthanBuckle10.jpg",
+  "old_rank": 9,
+  "inner_circle": true
+ },
+ {
+  "rank": 9,
+  "handle": "hridyaagrawal",
+  "name": "Hridya",
+  "pfp": "from-tibo/10_hridyaagrawal.jpg",
+  "old_rank": 10,
+  "inner_circle": true
+ },
+ {
+  "rank": 10,
+  "handle": "fawnunwrap",
+  "name": "fawn",
+  "pfp": "vip-pfps/30_fawnunwrap.jpg",
+  "old_rank": 30,
+  "inner_circle": true
+ },
+ {
+  "rank": 11,
+  "handle": "Deepusleepy",
+  "name": "Deepu",
+  "pfp": "vip-pfps/20_Deepusleepy.jpg",
+  "old_rank": 20,
+  "inner_circle": true
+ },
+ {
+  "rank": 12,
+  "handle": "mgamergo",
+  "name": "Chaitanya",
+  "pfp": "vip-pfps/19_mgamergo.jpg",
+  "old_rank": 19,
+  "inner_circle": true
+ },
+ {
+  "rank": 13,
+  "handle": "Chris_Wozniczek",
+  "name": "Chris W",
+  "pfp": "vip-pfps/29_Chris_Wozniczek.jpg",
+  "old_rank": 29,
+  "inner_circle": false
+ },
+ {
+  "rank": 14,
+  "handle": "apunlisted",
+  "name": "AP",
+  "pfp": "vip-pfps/01_apunlisted.jpg",
+  "old_rank": 1,
+  "inner_circle": false
+ },
+ {
+  "rank": 15,
+  "handle": "nikolay_dp",
+  "name": "Nikolay Petkov",
+  "pfp": "vip-pfps/02_nikolay_dp.jpg",
+  "old_rank": 2,
+  "inner_circle": false
+ },
+ {
+  "rank": 16,
+  "handle": "kamkmgamer",
+  "name": "khalil abdalmjeed",
+  "pfp": "vip-pfps/03_kamkmgamer.jpg",
+  "old_rank": 3,
+  "inner_circle": false
+ },
+ {
+  "rank": 17,
+  "handle": "CacheCrow",
+  "name": "Grogu",
+  "pfp": "vip-pfps/04_CacheCrow.jpg",
+  "old_rank": 4,
+  "inner_circle": false
+ },
+ {
+  "rank": 18,
+  "handle": "theo_slat",
+  "name": "Theo Slater",
+  "pfp": "vip-pfps/05_theo_slat.jpg",
+  "old_rank": 5,
+  "inner_circle": false
+ },
+ {
+  "rank": 19,
+  "handle": "LexnLin",
+  "name": "Leon Lin",
+  "pfp": "vip-pfps/06_LexnLin.jpg",
+  "old_rank": 6,
+  "inner_circle": false
+ },
+ {
+  "rank": 20,
+  "handle": "markfenner",
+  "name": "Hybrid",
+  "pfp": "vip-pfps/11_markfenner.jpg",
+  "old_rank": 11,
+  "inner_circle": false
+ },
+ {
+  "rank": 21,
+  "handle": "ImLunaHey",
+  "name": "luna",
+  "pfp": "vip-pfps/12_ImLunaHey.jpg",
+  "old_rank": 12,
+  "inner_circle": false
+ },
+ {
+  "rank": 22,
+  "handle": "aiwithaj_",
+  "name": "Aatman Jain (AJ)",
+  "pfp": "vip-pfps/13_aiwithaj_.jpg",
+  "old_rank": 13,
+  "inner_circle": false
+ },
+ {
+  "rank": 23,
+  "handle": "knowixbuilds",
+  "name": "Knowix",
+  "pfp": "vip-pfps/14_knowixbuilds.jpg",
+  "old_rank": 14,
+  "inner_circle": false
+ },
+ {
+  "rank": 24,
+  "handle": "Noetic44",
+  "name": "Tammy",
+  "pfp": "vip-pfps/15_Noetic44.jpg",
+  "old_rank": 15,
+  "inner_circle": false
+ },
+ {
+  "rank": 25,
+  "handle": "Coobyk_",
+  "name": "Coobyk",
+  "pfp": "vip-pfps/17_Coobyk_.jpg",
+  "old_rank": 17,
+  "inner_circle": false
+ },
+ {
+  "rank": 26,
+  "handle": "rohit3a",
+  "name": "rohit",
+  "pfp": "vip-pfps/21_rohit3a.jpg",
+  "old_rank": 21,
+  "inner_circle": false
+ },
+ {
+  "rank": 27,
+  "handle": "zoedotai",
+  "name": "Zoe",
+  "pfp": "vip-pfps/22_zoedotai.jpg",
+  "old_rank": 22,
+  "inner_circle": false
+ },
+ {
+  "rank": 28,
+  "handle": "AnikaCodes",
+  "name": "Anika",
+  "pfp": "vip-pfps/23_AnikaCodes.jpg",
+  "old_rank": 23,
+  "inner_circle": false
+ },
+ {
+  "rank": 29,
+  "handle": "0xRemakw",
+  "name": "Perdikis P.",
+  "pfp": "vip-pfps/24_0xRemakw.jpg",
+  "old_rank": 24,
+  "inner_circle": false
+ },
+ {
+  "rank": 30,
+  "handle": "imnotchalk",
+  "name": "Daniel",
+  "pfp": "vip-pfps/25_imnotchalk.jpg",
+  "old_rank": 25,
+  "inner_circle": false
+ },
+ {
+  "rank": 31,
+  "handle": "ZryMiller",
+  "name": "Zach",
+  "pfp": "vip-pfps/27_ZryMiller.jpg",
+  "old_rank": 27,
+  "inner_circle": false
+ },
+ {
+  "rank": 32,
+  "handle": "TekonBurns",
+  "name": "Tekon Burns",
+  "pfp": "vip-pfps/31_TekonBurns.jpg",
+  "old_rank": 31,
+  "inner_circle": false
+ },
+ {
+  "rank": 33,
+  "handle": "ForwardEditor",
+  "name": "Future Brian",
+  "pfp": "vip-pfps/32_ForwardEditor.jpg",
+  "old_rank": 32,
+  "inner_circle": false
+ }
+]
