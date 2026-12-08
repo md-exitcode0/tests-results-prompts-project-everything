@@ -2,7 +2,7 @@
 
 A 40 second night climb made to celebrate 150 followers on [@exitcode0dev](https://x.com/exitcode0dev). Every follower is a light on the mountain, the people closest to the account sit around the fire at the summit, and the aurora writes 150 over the peak.
 
-It was written by Claude Sonnet 5.5 in Claude Code as a C++ and OpenGL renderer with its own synthesized sound. No video model and no editing software.
+It was written by Claude Sonnet 5.6 in Claude Code as a C++ and OpenGL renderer with its own synthesized sound. No video model and no editing software.
 
 - **Result:** [`150-followers.mp4`](./150-followers.mp4), 1920x1080 at 60 fps, 40 seconds
 - **Prompt:** [`PROMPT.md`](./PROMPT.md), the first message
