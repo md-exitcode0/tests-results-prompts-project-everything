@@ -1,0 +1,13 @@
+ENERGY | Search, Lens, Google Live and Gmail | native UHD
+[1668,2525) at 60 fps. The smile is the first frame of the next section. No audio here.
+
+From google-design-energy/search:
+  ../.venv/bin/python -B draw.py
+or with the same environment from the project root:
+  .venv/bin/python -B search/draw.py
+
+The script renders to search4k.part.mp4 then replaces search4k.mp4 after the encoder closes. It does not open or overwrite the earlier search.mp4. Video: 3840×2160 60p, time base 1/15360, libx264 veryfast, CRF 13, 3 threads, maximum GOP 60, yuv420p limited-range BT.709.
+
+Archive inputs: search/draw.py, aurora.py, motion.json, BUILD.txt, plus shared ../type/GS400.ttf, GS450.ttf, GS500.ttf, GS600.ttf and OFL.txt. For standalone use, type/ can instead sit beside draw.py. Tested on Linux with system libcairo (FreeType enabled), libfreetype, FFmpeg with libx264, NumPy 2.2.6, cairocffi 1.7.1, Pillow 11.3.0 with libraqm, and opencv-python-headless 4.11.0.86.
+
+The design space is 1920 by 1080 units. Cairo evaluates vector controls and unhinted Google Sans glyph paths directly at 2 pixels per unit. The phone turn uses the same path transform. The sky, water, person, lights, and trees are seeded procedural illustrations at 1440×1960 and 2100×1960. The wordmark is redrawn as paths with proportions from Google's 272×92 signature (https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png). No brand.png, footage, screenshot, network or source audio input. The local JSON provides numerical tracking and waveform envelopes. Names and marks belong to their respective owners.

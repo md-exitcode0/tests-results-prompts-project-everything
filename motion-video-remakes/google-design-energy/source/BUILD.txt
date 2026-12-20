@@ -1,0 +1,22 @@
+Energy | Designing Google for the AI Era | 2026-12-20
+Native 3840×2160 at 60 fps. Motion study of https://x.com/GoogleDesign/status/2130086786558992666
+
+Make a copy of the source to work in. Python 3, system libcairo, FreeType, librsvg 2.46+ and GObject (Linux .so), ImageMagick convert with SVG support, FFmpeg 8 with libx264, drawtext and ffprobe. Install numpy==2.2.6 scipy==1.15.3 opencv-python-headless==4.11.0.86 Pillow==11.3.0 soundfile==0.13.1 cairocffi==1.7.1 cffi==2.1.1 into a venv. From its activated shell in the source directory:
+
+  python render.py
+  (cd devices && python uhd.py)
+  (cd search && python draw.py)
+  python score/energy.py
+  python finish.py mix master
+
+This builds the 4K Energy.mp4 without the original video, online services, or a speech engine. The recorded synthetic lines are separate WAV takes in vo/. Only for the optional stacked X version: put Google's original 3001-frame 60fps file in reference/energy.mp4 and run python finish.py stack. The X version stays 1200×1364 at 60 fps. The stacked movie uses the remake audio alone. Editing an existing library film directly is not necessary.
+
+Reuse map, zero-based frames, 60 fps:
+0–576 light.py: bloom envelope, swept perimeter coordinates, masked color sectors and orbit. ink.py holds the generic SDF, easing, type, capsule and compositing helpers.
+577–994 kinetic.py: ripple across a staggered icon grid, camera-driven blue controls, dragged star, dark phone and chromatic halftone prompt. camera.json and tracks.json hold motion and swatch measurements.
+995–1667 devices/uhd.py: crop window, elastic capsules and moving grid of devices; see credits.txt for replacement photos. Atlas built this pass.
+1668–2524 search/draw.py and aurora.py: cursor, AI Mode, animated microphone, procedural aurora and Live/Gmail bubbles. Leon built this pass.
+2525–3000 light.py: smile wipe, accelerating brand cuts on a continuous scale curve and closing G. The vectors/ folder holds SVG paths; ink.py rasterizes them with librsvg. The UI does not need PNGs, screenshots, caches or an earlier render.
+score/energy.py: Frodo's synthesized beat and accents. finish.py: voice changes, score ducking, limiter and exports. 800 stereo sample frames per video frame. Caramel voices; the optional synthesizer and model weights are not bundled.
+
+Use the editable motion for original projects. Replace the brand, copy, photos and product before reuse. Google marks are Google's. Google product mark SVG sources in art/*.url. Material Symbols rounded from @material-symbols/svg-400 0.51.0 (Apache 2.0); Google Sans license in type/OFL.txt. The original comparison panel is for reference only. No Google footage or soundtrack is an input to the standalone render.
