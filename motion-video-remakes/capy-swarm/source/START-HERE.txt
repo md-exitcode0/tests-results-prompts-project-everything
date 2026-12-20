@@ -1,0 +1,23 @@
+SWARM   /   Editable production source
+1920 x 1080  •  30 fps  •  1,736 frames  •  48 kHz stereo
+
+Build on Linux from the extracted folder with Python 3.11. System packages: Cairo, libsndfile, FFmpeg + ffprobe (x264, AAC, libsoxr), DejaVu Sans Mono regular and bold, and Liberation Sans Bold. See bookends.py and core/draw.py for the system font paths. Bebas Neue is included under the accompanying OFL.
+
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -I finish.py
+
+This writes Swarm.mp4. The build uses the restored silent camera plates and selected voice takes, without the X videos, original audio, model weights or a network service. Only the optional compare command needs a separate reference/post.mp4.
+
+EDIT THE CUT
+0000–0157  bookends.py + graphics.py: opening, counter, network
+0158–0487  titles.py: field titles and name tags; plates/*-hold.mp4 are occlusion masks
+0488–0699  live/bee.py + bee-tracks.json: tracked overlays on live/bee-clean.mp4
+0700–0828  titles.py: question
+0829–1396  core/draw.py + poses.json + timing.json: diagram sequence
+1397–1735  bookends.py: garden reveal and closing lockup
+
+The plates are the starting point. The original camera footage comes from Mark Vassilevskiy’s Capy post and behind-the-scenes footage: https://x.com/MarkKnd/status/2134325462708932840 . The honeycomb reveal uses estimated motion for the first 11 frames to avoid inheriting the source dissolve. Its position differs briefly; some bee detail is softer where original markers were removed. No publication rights are implied.
+
+EDIT THE SOUND
+The Caramel-2 narration is included as individual 48 kHz mono WAVs. Replace a take or adjust its timing in voice/cues.json and selection in voice/edit.json. Changing the transcript alone does not synthesize new speech. mix.py handles timing, level and ducking. After a full build, run .venv/bin/python -I finish.py sound to remix and remux without rerendering the picture. The music and effects are in score/bed.wav; edit score/bloom.py and run .venv/bin/python -I score/bloom.py to regenerate the bed first if desired.

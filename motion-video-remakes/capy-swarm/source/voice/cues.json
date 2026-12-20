@@ -1,0 +1,19 @@
+[
+ [0.01,5.23,"J","We unleashed a swarm of a hundred thousand agents on two hundred of the most popular open source projects,"],
+ [5.30,8.78,"J","and they found a thousand security vulnerabilities in one week."],
+ [8.97,10.82,"N","A single agent couldn't have done this."],
+ [11.05,12.85,"N","I'm Nalin, this is Justin,"],
+ [13.03,16.07,"N","and today we're gonna introduce you to Cappy Swarms."],
+ [16.91,20.43,"N","A hive survives because it has thousands of bees working as one mind."],
+ [20.89,23.38,"N","Now, agents are also being used to attack critical..."],
+ [23.41,25.17,"J","So, what exactly is a swarm?"],
+ [25.2,27.53,"J","Enabling them to tackle massive projects."],
+ [27.88,30.39,"J","Each worker is model and machine agnostic,"],
+ [30.42,33.74,"J","running on an isolated cloud V M, or your own computer,"],
+ [33.83,37.01,"J","waking up on events and fanning out into sub-agents on demand."],
+ [37.23,38.75,"N","Then there are verifiers."],
+ [38.86,42.97,"N","Verifiers reproduce each vulnerability blind, in isolated environments,"],
+ [42.99,45.99,"N","and use adversarial reviews to iterate with the rest of the swarm."],
+ [46.36,50.6,"J","Every decision and outcome is recorded in the drive and reported back to the captain."],
+ [50.67,54.24,"N","Take control of your captain and unleash your swarm today with Cappy."]
+]
