@@ -1,0 +1,17 @@
+Capy /SWARM • full-length reconstruction • 1920 × 1080 • 146.73 seconds
+Reference: https://x.com/capydotai/status/2133972355907309693
+Original short motion design: Mark Vassilevskiy https://x.com/MarkKnd/status/2134325462708932840
+
+Run in this folder on Linux with Python 3.11, FFmpeg/ffprobe (tested FFmpeg 8 with libx264, libsoxr, drawtext), Cairo, libsndfile, fonts-dejavu-core and fonts-liberation installed. Allow 1 GB working space.
+
+  python3 -m venv .venv
+  .venv/bin/python -m pip install -r requirements.txt
+  .venv/bin/python -I finish.py
+
+This redraws all motion scenes, assembles the reference frame clock, mixes narration with music and exports Swarm-Full.mp4. No original post, external service or GPU is required. For a re-mix after the picture build: .venv/bin/python -I finish.py sound
+
+Edit frames.json and bookends.py/titles.py for transitions, names, overlays and the close. Bees: bees/tracks.json + bee.py. Orbit/memory: captain/draw.py and its cues and clocks. Verification sequence: core/draw.py, poses and timing. All intervals in finish.py are frame counts. The short exposure at frame 720 is intentional.
+
+The speakers and bees are photography from Capy's film. Cleaned picture plates are included; voices are new synthetic Caramel-2 takes, not the original speakers. Replace a take with a 48 kHz mono WAV or change the selection and segment timing in voice/edit.json. The soundtrack in score/bed.wav is procedural; see score/bloom.py for resynthesis. No original audio used. The synthetic performances do not exactly lip-sync. The moving typography, badge and fine curves are redraws, not pixel-identical to the reference.
+
+Optional comparison only: provide your own matching 3519-frame reference/post.mp4, then run .venv/bin/python -I finish.py compare. The original post is not included. This is a private study, not a grant of rights to the footage, brand or original creative. Font licenses accompany their files.
