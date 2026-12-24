@@ -1,0 +1,5 @@
+// node tools/sheet.mjs out.jpg cols "t,t,t" [cropX,Y,W,H] [width]  -> contact sheet of rendered frames
+import { open } from './cdp.mjs'; import { writeFileSync } from 'fs';
+const p = await open(); for (let i = 2; i < process.argv.length; i += 5) { const [out, cols, ts, crop, wd] = process.argv.slice(i, i + 5);
+  const d = await p.ev(`(async()=>{const T=[${ts}],C=${cols},[sx,sy,sw,sh]=[${crop || '0,0,1920,1080'}],cw=Math.floor(${wd || 1280}/C),ch=Math.round(cw*sh/sw),c=document.createElement('canvas');c.width=cw*C;c.height=ch*Math.ceil(T.length/C);const g=c.getContext('2d');g.imageSmoothingQuality='high';T.forEach((t,i)=>{film.render(Math.floor(t*60+1e-6)/60+.008,8);const x=i%C*cw,y=(i/C|0)*ch;g.drawImage(film.canvas,sx,sy,sw,sh,x,y,cw-2,ch-2);g.fillStyle='#f0f';g.fillRect(x,y,46,13);g.fillStyle='#fff';g.font='bold 11px monospace';g.fillText(t.toFixed(3),x+2,y+10)});return c.toDataURL('image/jpeg',.9)})()`);
+  writeFileSync(out, Buffer.from(d.split(',')[1], 'base64')); } if (p.logs.length) console.log(p.logs.slice(0, 8).join('\n')); await p.close();

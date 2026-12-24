@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From idea to app</title>
+<style>html,body{margin:0;height:100%;background:#0b0a0b;overflow:hidden}body{display:grid;place-items:center}canvas{width:min(100vw,177.78vh);height:auto;aspect-ratio:16/9;display:block;cursor:pointer}
+#hud{position:fixed;inset:auto 0 0 0;padding:14px 20px;display:flex;gap:14px;align-items:center;opacity:0;transition:opacity .2s;background:linear-gradient(transparent,#0009);font:500 13px system-ui;color:#fff}body:hover #hud,#hud:focus-within,body.paused #hud{opacity:1}button{all:unset;cursor:pointer;padding:6px 14px;border-radius:99px;background:#fff;color:#111}button:focus-visible{outline:2px solid #e8000f;outline-offset:2px}input{flex:1;accent-color:#e8000f}</style></head>
+<body class="paused"><canvas id="c"></canvas><div id="hud"><button id="p">Play</button><input id="s" type="range" min="0" max="7.84" step="0.001" value="0" aria-label="Seek"><span id="n">0.00</span></div>
+<script type="module">
+import { Film, DURATION } from './film.js';
+const q = new URLSearchParams(location.search), $ = i => document.getElementById(i), film = await new Film($('c')).ready(); window.film = film; film.render(+(q.get('t') || 0)); window.ready = true;
+if (!q.has('export')) {
+  const a = new Audio('./audio/soundtrack.wav'); a.preload = 'auto'; let on = false, t = 0;
+  const set = v => { on = v; document.body.classList.toggle('paused', !v); $('p').textContent = v ? 'Pause' : 'Play'; if (v) { if (a.currentTime >= DURATION - .05) a.currentTime = 0; a.play(); } else a.pause(); };
+  const tick = () => { if (on) { t = a.currentTime; film.render(t, 3); $('s').value = t; $('n').textContent = t.toFixed(2); if (a.ended || t >= DURATION) set(false); } requestAnimationFrame(tick); };
+  $('p').onclick = $('c').onclick = () => set(!on); $('s').oninput = e => { t = a.currentTime = +e.target.value; film.render(t, 6); $('n').textContent = t.toFixed(2); }; addEventListener('keydown', e => { if (e.code == 'Space' && e.target.id != 'p') { e.preventDefault(); set(!on); } }); tick();
+}
+</script></body></html>
